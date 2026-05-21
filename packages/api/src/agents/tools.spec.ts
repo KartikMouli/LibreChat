@@ -211,6 +211,8 @@ describe('registerCodeExecutionTools', () => {
       const readFile = result.toolDefinitions.find((d) => d.name === 'read_file');
       expect(readFile?.description).toContain('code-execution sandbox');
       expect(readFile?.description).toContain('/mnt/data/');
+      expect(readFile?.description).toContain('Do not run ls/discovery');
+      expect(readFile?.description).toContain('/tmp are temporary');
       expect(readFile?.description).toContain('truncated around 256KB');
       expect(readFile?.description).toContain('may return an error');
       expect(readFile?.description).not.toContain('{skillName}');

@@ -109,8 +109,11 @@ BEHAVIOR:
 
 CONSTRAINTS:
 - Only files produced by code execution or attached to the code-execution sandbox are accessible.
-- Use paths returned by tool output or paths under /mnt/data/.
-- Do not guess file paths. Use bash_tool to inspect available sandbox files when needed.`;
+- Use known paths returned by tool output, paths you just wrote, or paths under /mnt/data/ directly.
+- Do not run ls/discovery just to rediscover a /mnt/data path already known from the current workflow.
+- For text, CSV, JSON, Markdown, logs, and small source files, prefer read_file when you need content in the conversation.
+- Use bash_tool for binary files, large files, transforms, metadata checks, or when you truly need to inspect the sandbox filesystem.
+- Files under /tmp are temporary to one bash/code call and are not available to later tool calls.`;
 
 const CODE_READ_FILE_PARAMETERS: LCTool['parameters'] = Object.freeze({
   type: 'object',
